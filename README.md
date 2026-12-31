@@ -20,3 +20,23 @@ custom art requests available
 MaryAndMoore/MaryAndMoore is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 You can click the Preview link to take a look at your changes.
 --->
+
+## Environment Flow
+
+```mermaid
+flowchart LR
+    A[Developer / GitHub] -->|Push or Pull Request| B[GitHub Repository]
+    B --> C[GitHub Actions]
+    C --> D[Ubuntu Runner]
+    D --> E[Checkout Repository]
+    E --> F[Run Security and Build Checks]
+    F --> G{Checks Pass?}
+    G -->|Yes| H[2FA-Protected Backend]
+    G -->|No| I[Workflow Failure]
+    I --> J[Developer Notified]
+    J --> A
+    H --> K[Ethereum-Compatible Database]
+    K -->|Success| L[Deployment Complete]
+    K -->|Failure| I
+    L --> A
+```
